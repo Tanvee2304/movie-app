@@ -1,0 +1,515 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --color-bg-primary: #0f0d23;
+  --color-bg-card: #1a1a2e;
+  --color-bg-surface: #16213e;
+  --color-accent: #ab8bff;
+  --color-accent-2: #6c8eff;
+  --color-text-primary: #f0f0f0;
+  --color-text-muted: #9ca3af;
+  --color-border: #2d2d4e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+/* ── Pattern background ── */
+.pattern {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(171,139,255,0.18) 0%, transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 80px,
+      rgba(171,139,255,0.04) 80px,
+      rgba(171,139,255,0.04) 81px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 80px,
+      rgba(171,139,255,0.04) 80px,
+      rgba(171,139,255,0.04) 81px
+    );
+  pointer-events: none;
+}
+
+/* ── Wrapper ── */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Hero header ── */
+.hero-header {
+  position: relative;
+  text-align: center;
+  padding: 4rem 1rem 2rem;
+  overflow: hidden;
+}
+
+.hero-img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 55%;
+  max-width: 700px;
+  opacity: 0.18;
+  pointer-events: none;
+  mask-image: linear-gradient(to left, rgba(0,0,0,0.6) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.6) 0%, transparent 100%);
+}
+
+.hero-header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: var(--color-text-primary);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-header p {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Search ── */
+.search {
+  position: relative;
+  max-width: 620px;
+  margin: 2rem auto 0;
+}
+
+.search-inner {
+  display: flex;
+  align-items: center;
+  background: rgba(26,26,46,0.85);
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  padding: 0.85rem 1.25rem;
+  gap: 0.75rem;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s;
+}
+
+.search-inner:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(171,139,255,0.12);
+}
+
+.search-inner img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.search-inner input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.search-inner input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ── Trending section ── */
+.trending {
+  margin: 3rem 0 1.5rem;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.trending-list {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  list-style: none;
+}
+
+.trending-list::-webkit-scrollbar {
+  height: 4px;
+}
+.trending-list::-webkit-scrollbar-track { background: transparent; }
+.trending-list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 99px;
+}
+
+.trending-card {
+  flex-shrink: 0;
+  position: relative;
+  width: 130px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.trending-card:hover { transform: translateY(-4px); }
+
+.trending-rank {
+  position: absolute;
+  bottom: -8px;
+  left: -6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(171,139,255,0.55);
+  z-index: 2;
+  pointer-events: none;
+  text-shadow: 2px 4px 18px rgba(0,0,0,0.7);
+}
+
+.trending-card img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border);
+}
+
+/* ── All Movies ── */
+.all-movies {
+  margin-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+
+/* ── Movie Card ── */
+.movie-card {
+  background: var(--color-bg-card);
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+  border-color: rgba(171,139,255,0.35);
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-card-body {
+  padding: 0.85rem;
+}
+
+.movie-card-body h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+.rating img {
+  width: 13px;
+  height: 13px;
+}
+
+.separator {
+  color: var(--color-text-muted);
+  font-size: 0.6rem;
+}
+
+.lang-badge {
+  background: rgba(171,139,255,0.12);
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.year {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ── States ── */
+.spinner-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+}
+
+.error-text {
+  color: #f87171;
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.95rem;
+}
+
+.empty-text {
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 3rem;
+  font-size: 1rem;
+}
+
+/* ── Modal ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-box {
+  position: relative;
+  background: var(--color-bg-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.22s ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-backdrop-img {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background-size: cover;
+  background-position: center top;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+
+.modal-backdrop-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, var(--color-bg-surface) 100%);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 10;
+  background: rgba(0,0,0,0.55);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-primary);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.modal-close:hover {
+  background: rgba(171,139,255,0.25);
+  border-color: var(--color-accent);
+}
+
+.modal-body {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem 1.75rem;
+  margin-top: -60px;
+  position: relative;
+}
+
+.modal-poster {
+  width: 140px;
+  min-width: 140px;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--color-border);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  align-self: flex-start;
+}
+
+.modal-info {
+  flex: 1;
+  padding-top: 0.5rem;
+}
+
+.modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.9rem;
+  letter-spacing: 0.03em;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.modal-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.modal-votes {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.modal-pill {
+  background: rgba(171,139,255,0.12);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+
+.modal-overview {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.modal-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.modal-btn:hover { opacity: 0.85; }
+
+/* Mobile modal */
+@media (max-width: 520px) {
+  .modal-body {
+    flex-direction: column;
+    align-items: center;
+    margin-top: -40px;
+  }
+  .modal-poster {
+    width: 110px;
+    min-width: 110px;
+  }
+  .modal-title { font-size: 1.5rem; }
+}
